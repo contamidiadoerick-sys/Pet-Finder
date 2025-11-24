@@ -1,38 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Joining Roblox Server...</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Pet Finder</title>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const placeId = params.get("placeId");
+    const jobId   = params.get("gameInstanceId");
+    if (placeId && jobId) {
+      window.location.href = `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`;
+    } else {
+      document.body.innerHTML = "<p>Parâmetros inválidos. Por favor tente novamente.</p>";
+    }
+  </script>
 </head>
-<body style="background:#0f0f0f; color:white; font-family:Arial; text-align:center; padding-top:40px;">
-
-    <h2>Connecting to Roblox Server...</h2>
-    <p>If nothing happens automatically, tap below:</p>
-
-    <a id="joinBtn" href="#"
-       style="background:#4CAF50; padding:15px 25px; color:white; font-size:20px;
-       text-decoration:none; border-radius:8px; display:inline-block; margin-top:20px;">
-       OPEN ROBLOX
-    </a>
-
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const placeId = params.get("placeId");
-        const gameInstanceId = params.get("gameInstanceId");
-
-        // deep link para abrir Roblox
-        const deepLink = `roblox://placeId=${placeId}&gameInstanceId=${gameInstanceId}`;
-
-        // deixa o botão clicável no mobile
-        const btn = document.getElementById("joinBtn");
-        btn.href = deepLink;
-
-        // redirecionamento automático (funciona melhor no Android)
-        setTimeout(() => {
-            window.location.href = deepLink;
-        }, 400);
-    </script>
-
+<body>
+  <p>Abrindo o servidor… se nada acontecer, <a id="fallback" href="#">clique aqui</a>.</p>
+  <script>
+    const fallback = document.getElementById("fallback");
+    const params2 = new URLSearchParams(window.location.search);
+    const pid = params2.get("placeId");
+    fallback.href = pid ? `https://www.roblox.com/games/${pid}` : "#";
+  </script>
 </body>
 </html>
