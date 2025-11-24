@@ -1,26 +1,25 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Pet Finder</title>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const placeId = params.get("placeId");
-    const jobId   = params.get("gameInstanceId");
-    if (placeId && jobId) {
-      window.location.href = `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`;
-    } else {
-      document.body.innerHTML = "<p>Parâmetros inválidos. Por favor tente novamente.</p>";
-    }
-  </script>
+    <meta charset="UTF-8">
+    <title>Pet Finder</title>
+    <script>
+        function saveData() {
+            const url = new URL(window.location.href);
+            const placeId = url.searchParams.get("placeId");
+            const jobId = url.searchParams.get("gameInstanceId");
+
+            if (placeId && jobId) {
+                localStorage.setItem("pet_placeId", placeId);
+                localStorage.setItem("pet_jobId", jobId);
+            }
+
+            // Abre o Roblox automaticamente
+            window.location.href = "roblox://";
+        }
+    </script>
 </head>
-<body>
-  <p>Abrindo o servidor… se nada acontecer, <a id="fallback" href="#">clique aqui</a>.</p>
-  <script>
-    const fallback = document.getElementById("fallback");
-    const params2 = new URLSearchParams(window.location.search);
-    const pid = params2.get("placeId");
-    fallback.href = pid ? `https://www.roblox.com/games/${pid}` : "#";
-  </script>
+<body onload="saveData()">
+    <h1>Loading...</h1>
 </body>
 </html>
