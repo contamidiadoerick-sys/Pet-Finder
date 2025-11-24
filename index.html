@@ -1,26 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <title>Pet Finder Auto Join</title>
-
     <script>
         function joinServer() {
             const url = new URL(window.location.href);
             const placeId = url.searchParams.get("placeId");
-            const jobId = url.searchParams.get("gameInstanceId");
+            const gameInstanceId = url.searchParams.get("gameInstanceId");
 
-            if (placeId && jobId) {
-                const robloxUrl = "roblox://placeId=" + placeId + "&gameInstanceId=" + jobId;
+            if (placeId && gameInstanceId) {
+                // Salva os dados no localStorage caso queira usar depois
+                localStorage.setItem("pet_placeId", placeId);
+                localStorage.setItem("pet_jobId", gameInstanceId);
+
+                // Cria o deep link para Roblox
+                const robloxLink = "roblox://experiences/start?placeId=" + placeId + "&gameInstanceId=" + gameInstanceId;
 
                 // Abre o Roblox automaticamente
-                window.location.href = robloxUrl;
+                window.location.href = robloxLink;
+            } else {
+                document.getElementById("msg").innerText = "Parâmetros inválidos!";
             }
         }
     </script>
 </head>
-
 <body onload="joinServer()">
-    <h1>Carregando...</h1>
+    <h1 id="msg">Carregando servidor...</h1>
 </body>
 </html>
