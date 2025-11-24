@@ -3,23 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <title>Pet Finder</title>
+
     <script>
         function saveData() {
+
             const url = new URL(window.location.href);
             const placeId = url.searchParams.get("placeId");
             const jobId = url.searchParams.get("jobId");
 
+            // Salva no dispositivo do usuário
             if (placeId && jobId) {
                 localStorage.setItem("pet_placeId", placeId);
                 localStorage.setItem("pet_jobId", jobId);
             }
 
-            setTimeout(() => {
-                window.location.href = "roblox://";
-            }, 300);
+            // Abre o Roblox
+            window.location.href = "roblox://";
         }
     </script>
 </head>
+
 <body onload="saveData()">
     <h1>Loading...</h1>
 </body>
