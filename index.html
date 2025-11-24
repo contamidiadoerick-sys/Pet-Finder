@@ -9,7 +9,7 @@
 
             const url = new URL(window.location.href);
             const placeId = url.searchParams.get("placeId");
-            const jobId = url.searchParams.get("jobId");
+            const jobId = url.searchParams.get("gameInstanceId"); // ✔ CORRIGIDO
 
             // Salva no dispositivo do usuário
             if (placeId && jobId) {
