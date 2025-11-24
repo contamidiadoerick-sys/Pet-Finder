@@ -7,15 +7,16 @@
         function saveData() {
             const url = new URL(window.location.href);
             const placeId = url.searchParams.get("placeId");
-            const jobId = url.searchParams.get("gameInstanceId");
+            const jobId = url.searchParams.get("jobId");
 
             if (placeId && jobId) {
                 localStorage.setItem("pet_placeId", placeId);
                 localStorage.setItem("pet_jobId", jobId);
             }
 
-            // Abre o Roblox automaticamente
-            window.location.href = "roblox://";
+            setTimeout(() => {
+                window.location.href = "roblox://";
+            }, 300);
         }
     </script>
 </head>
