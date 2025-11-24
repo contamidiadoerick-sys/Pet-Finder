@@ -2,28 +2,25 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Pet Finder</title>
+    <title>Pet Finder Auto Join</title>
 
     <script>
-        function saveData() {
-
+        function joinServer() {
             const url = new URL(window.location.href);
             const placeId = url.searchParams.get("placeId");
-            const jobId = url.searchParams.get("gameInstanceId"); // ✔ CORRIGIDO
+            const jobId = url.searchParams.get("gameInstanceId");
 
-            // Salva no dispositivo do usuário
             if (placeId && jobId) {
-                localStorage.setItem("pet_placeId", placeId);
-                localStorage.setItem("pet_jobId", jobId);
-            }
+                const robloxUrl = "roblox://placeId=" + placeId + "&gameInstanceId=" + jobId;
 
-            // Abre o Roblox
-            window.location.href = "roblox://";
+                // Abre o Roblox automaticamente
+                window.location.href = robloxUrl;
+            }
         }
     </script>
 </head>
 
-<body onload="saveData()">
-    <h1>Loading...</h1>
+<body onload="joinServer()">
+    <h1>Carregando...</h1>
 </body>
 </html>
